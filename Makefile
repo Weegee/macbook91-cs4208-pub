@@ -109,12 +109,18 @@ install:
 	find "$(DESTDIR)$(PREFIX)/src" -type d -exec chmod 755 {} +
 	chmod 644 "$(DESTDIR)$(PREFIX)/share/doc/$(NAME)/README.md"
 
-# A checkout finds its catalogs in locale/ next to tools/ (gitignored).
+# A checkout finds its catalogs in locale/ next to tools/ (gitignored);
+# po/mkdist/ holds the catalog of packaging/mkdist.py.
 locale:
 	for po in po/*.po; do \
 		lang=$$(basename "$$po" .po); \
 		mkdir -p "locale/$$lang/LC_MESSAGES"; \
 		msgfmt --check -o "locale/$$lang/LC_MESSAGES/macbook91-audio-verify.mo" "$$po"; \
+	done
+	for po in po/mkdist/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		mkdir -p "locale/$$lang/LC_MESSAGES"; \
+		msgfmt --check -o "locale/$$lang/LC_MESSAGES/macbook91-mkdist.mo" "$$po"; \
 	done
 
 # Refresh the template and merge it into the catalogs after a text change.
@@ -126,6 +132,13 @@ pot:
 		-e '2s/.*/# SPDX-License-Identifier: GPL-3.0-or-later/' \
 		-e 's/^"Language-Team: .*/"Language-Team: LANGUAGE\\n"/' po/macbook91-audio-verify.pot
 	for po in po/*.po; do msgmerge -q --update "$$po" po/macbook91-audio-verify.pot; done
+	xgettext -L Python -k_ --from-code=UTF-8 --no-location --package-name=macbook91-cs4208 \
+		--msgid-bugs-address=https://github.com/Weegee/macbook91-cs4208-pub \
+		-o po/mkdist/macbook91-mkdist.pot packaging/mkdist.py
+	sed -i -e '1s/.*/# Message template of packaging\/mkdist.py./' \
+		-e '2s/.*/# SPDX-License-Identifier: GPL-3.0-or-later/' \
+		-e 's/^"Language-Team: .*/"Language-Team: LANGUAGE\\n"/' po/mkdist/macbook91-mkdist.pot
+	for po in po/mkdist/*.po; do msgmerge -q --update "$$po" po/mkdist/macbook91-mkdist.pot; done
 
 dist:
 	packaging/fetch-upstream.sh $(FETCH_ARGS)

@@ -1,0 +1,73 @@
+# German translation of packaging/mkdist.py.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# This file is distributed under the same license as the macbook91-cs4208 package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: macbook91-cs4208\n"
+"Report-Msgid-Bugs-To: https://github.com/Weegee/macbook91-cs4208-pub\n"
+"POT-Creation-Date: 2026-12-02 12:14+0100\n"
+"PO-Revision-Date: 2026-12-02 12:14+0100\n"
+"Last-Translator: Claude\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "%s: error: %s"
+msgstr "%s: Fehler: %s"
+
+msgid "Usage: "
+msgstr "Aufruf: "
+
+#, python-format
+msgid ""
+"%s: error: %s\n"
+"Help: %s --help\n"
+msgstr "%s: Fehler: %s\nHilfe: %s --help\n"
+
+msgid ""
+"Build the package's source tarball byte-reproducibly and print its sha256 "
+"and path. The tarball is what packaging/arch/PKGBUILD pins."
+msgstr "Baut das Quell-Tarball des Pakets bytegenau reproduzierbar und gibt sha256 und Pfad aus. Dieses Tarball pinnt packaging/arch/PKGBUILD."
+
+msgid ""
+"Examples:\n"
+"  python3 packaging/mkdist.py\n"
+"  python3 packaging/mkdist.py --allow-dirty --out /tmp/dist\n"
+"\n"
+"Exit status:\n"
+"  0  the tarball was written\n"
+"  1  the tree is not ready (uncommitted changes, not assembled, unexpected "
+"files)\n"
+"  2  usage error\n"
+"\n"
+"Docs and bug reports: https://github.com/Weegee/macbook91-cs4208-pub"
+msgstr "Beispiele:\n  python3 packaging/mkdist.py\n  python3 packaging/mkdist.py --allow-dirty --out /tmp/dist\n\nBeendigungsstatus:\n  0  das Tarball wurde geschrieben\n  1  der Baum ist nicht bereit (nicht committete Änderungen, nicht zusammengesetzt, unerwartete Dateien)\n  2  falsche Benutzung\n\nDoku und Fehlermeldungen: https://github.com/Weegee/macbook91-cs4208-pub"
+
+msgid "Options"
+msgstr "Optionen"
+
+msgid "write into DIR instead of dist/"
+msgstr "in DIR statt in dist/ schreiben"
+
+msgid "accept uncommitted changes to tracked files"
+msgstr "nicht committete Änderungen an verfolgten Dateien zulassen"
+
+msgid "working tree has uncommitted changes; commit first (or --allow-dirty)"
+msgstr "der Arbeitsbaum hat nicht committete Änderungen; committe zuerst (oder nutze --allow-dirty)"
+
+#, python-format
+msgid "module tree not assembled (%s); run packaging/fetch-upstream.sh"
+msgstr "Modulbaum nicht zusammengesetzt (%s); starte packaging/fetch-upstream.sh"
+
+#, python-format
+msgid "unexpected files in the module tree: %s"
+msgstr "unerwartete Dateien im Modulbaum: %s"
+
+#, python-format
+msgid "%s is not tracked"
+msgstr "%s ist nicht verfolgt"

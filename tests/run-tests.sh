@@ -50,6 +50,10 @@ for arg in "$@"; do
 	esac
 done
 
+# The checks compare the English texts of the tools; the user's language
+# (the tools are translatable) must not change what they read.
+export LC_ALL=C
+unset LANGUAGE
 SRC="$ROOT/src/cs420x-a1534"
 PKG="$ROOT/packaging"
 # Since 20261020.03 one tree carries a derived cs420x.c per kernel series
