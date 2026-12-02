@@ -1,5 +1,7 @@
 # macbook91-cs4208
 
+[Deutsch](README.de.md)
+
 Internal speakers, headphones, microphone and **deep-suspend survival** for the
 Cirrus Logic CS4208 in the **MacBook9,1 (A1534)**, as an out-of-tree DKMS
 module for Arch-family distributions.

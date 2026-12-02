@@ -80,7 +80,8 @@ def generated(series: list[str]) -> tuple[str, ...]:
 GENERATED = generated(lock_series())
 # Build output a module build leaves behind; never packaged, never an error.
 ARTIFACTS = ("*.o", "*.ko", "*.mod", "*.mod.c", "*.symvers", "*.order", ".*.cmd", ".tmp_versions/*")
-EXTRA = ("tools/macbook91-audio-verify", "Makefile", "VERSION", "LICENSE",
+EXTRA = ("tools/macbook91-audio-verify", "po/de.po", "po/macbook91-audio-verify.pot",
+         "Makefile", "VERSION", "LICENSE",
          "LICENSES/GPL-2.0-only.txt", "LICENSES/GPL-2.0-or-later.txt",
          "LICENSES/LGPL-2.1-or-later.txt")
 

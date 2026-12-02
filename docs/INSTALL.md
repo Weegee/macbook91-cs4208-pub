@@ -45,7 +45,9 @@ above). It fails when none of the listed files is there, but it exits
 successfully as soon as one of them is, so the exit status alone does not show
 that the three files were checked: look for the three `OK` lines.
 `macbook91-audio-verify --help` lists the verifier's options; `--no-sound` runs
-the software checks only and plays and records nothing.
+the software checks only and plays and records nothing. The verifier's messages
+appear in German when `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` or `LANG` say so and the
+`gettext` package is installed; options and the words PASS and FAIL stay English.
 
 To undo the installation, remove the package and reboot; the stock in-tree
 codec is back:

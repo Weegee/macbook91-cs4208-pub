@@ -1,0 +1,233 @@
+# Message template of macbook91-audio-verify.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# This file is distributed under the same license as the macbook91-cs4208 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: macbook91-cs4208\n"
+"Report-Msgid-Bugs-To: https://github.com/Weegee/macbook91-cs4208-pub\n"
+"POT-Creation-Date: 2026-12-02 02:59+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#, sh-printf-format
+msgid "Usage: %s [OPTIONS]"
+msgstr ""
+
+msgid ""
+"Checks MacBook9,1 (A1534) audio after macbook91-cs4208-dkms is installed:\n"
+"software checks first, then short listening checks. Prints one PASS or FAIL\n"
+"verdict and, on FAIL, writes one diagnostic archive."
+msgstr ""
+
+msgid "Examples:"
+msgstr ""
+
+msgid "      full check; asks before it plays or records"
+msgstr ""
+
+msgid "      software checks only; plays and records nothing"
+msgstr ""
+
+msgid "Options:"
+msgstr ""
+
+msgid ""
+"  -y, --yes          answer every question with yes (the tones still play;\n"
+"                     the listening checks still need a terminal)\n"
+"      --no-sound     skip the listening checks: speaker, microphone, "
+"headphones\n"
+"      --no-input     ask nothing; the listening checks are reported as "
+"SKIPPED\n"
+"      --color=WHEN   colour: auto, always or never\n"
+"      --no-color     same as --color=never\n"
+"  -h, --help         show this help\n"
+"  -V, --version      show the version"
+msgstr ""
+
+msgid "Environment:"
+msgstr ""
+
+msgid ""
+"  MACBOOK91_AUDIO_VERIFY_COLOR   auto, always or never (default auto)\n"
+"  NO_COLOR                       not empty: no colour\n"
+"  XDG_STATE_HOME                 base of the state directory\n"
+"                                 (default ~/.local/state)"
+msgstr ""
+
+msgid "Files:"
+msgstr ""
+
+msgid "      where the failure archive is kept"
+msgstr ""
+
+msgid "Exit status:"
+msgstr ""
+
+msgid ""
+"  0    no check failed (the last line says if listening checks were "
+"skipped)\n"
+"  1    at least one check failed\n"
+"  2    usage error\n"
+"  130  interrupted with Ctrl+C\n"
+"  143  terminated with SIGTERM"
+msgstr ""
+
+#, sh-printf-format
+msgid "Docs and bug reports: %s"
+msgstr ""
+
+msgid "License: GPL-3.0-or-later"
+msgstr ""
+
+msgid "error:"
+msgstr ""
+
+msgid "warning:"
+msgstr ""
+
+msgid "note:"
+msgstr ""
+
+#, sh-printf-format
+msgid "%s expects auto, always or never, not '%s'"
+msgstr ""
+
+#, sh-printf-format
+msgid "unexpected argument '%s'"
+msgstr ""
+
+#, sh-printf-format
+msgid "unknown option '%s'"
+msgstr ""
+
+#, sh-printf-format
+msgid "Did you mean: %s %s"
+msgstr ""
+
+#, sh-printf-format
+msgid "Help: %s --help"
+msgstr ""
+
+msgid "cancelled"
+msgstr ""
+
+msgid "1. Machine"
+msgstr ""
+
+msgid "running as root, so PipeWire and the listening checks will be skipped"
+msgstr ""
+
+msgid "Run it again as your normal user, without sudo, for the full check."
+msgstr ""
+
+msgid "2. Codec"
+msgstr ""
+
+msgid "3. Module"
+msgstr ""
+
+msgid "4. A1534 path"
+msgstr ""
+
+msgid "5. ALSA"
+msgstr ""
+
+msgid "6. PipeWire / WirePlumber"
+msgstr ""
+
+msgid "7. HDMI"
+msgstr ""
+
+msgid "8. Suspend"
+msgstr ""
+
+msgid "9. Listening checks"
+msgstr ""
+
+msgid ""
+"  A short, quiet test tone (440 Hz at 12% of full scale) will play\n"
+"  on the internal speakers. Unplug headphones first."
+msgstr ""
+
+msgid ""
+"  Note: this speaker path has no hardware volume control, so the\n"
+"  desktop slider only works when software volume is enabled for the\n"
+"  card. This package ships that configuration."
+msgstr ""
+
+msgid "Ready to play the test tone?"
+msgstr ""
+
+msgid "Did you hear the tone from the internal speakers?"
+msgstr ""
+
+msgid "Test the microphone? (you will be asked to speak for 3 seconds)"
+msgstr ""
+
+msgid "Speak now..."
+msgstr ""
+
+msgid "Was that your own voice through the internal microphone?"
+msgstr ""
+
+msgid "Test headphone hotplug? (you will plug and unplug once)"
+msgstr ""
+
+msgid "Unplug the headphones first..."
+msgstr ""
+
+msgid "Plug the headphones in now..."
+msgstr ""
+
+msgid "A quiet tone (3% of full scale) plays in the headphones now."
+msgstr ""
+
+msgid "Did you hear the tone in the headphones?"
+msgstr ""
+
+msgid "Now unplug the headphones..."
+msgstr ""
+
+msgid "Did the tone come from the internal speakers again?"
+msgstr ""
+
+msgid "Result"
+msgstr ""
+
+#, sh-printf-format
+msgid "%d passed, %d failed, %d skipped"
+msgstr ""
+
+#, sh-printf-format
+msgid ""
+"software checks passed; %d listening check skipped, so the sound itself is "
+"not verified"
+msgid_plural ""
+"software checks passed; %d listening checks skipped, so the sound itself is "
+"not verified"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "MacBook9,1 audio verified"
+msgstr ""
+
+msgid "see the diagnostic archive below"
+msgstr ""
+
+msgid ""
+"the archive contains no audio recording and no credentials; 30-wpctl.txt "
+"names every audio device PipeWire knows, so read it before you share it"
+msgstr ""
+
+#, sh-printf-format
+msgid "could not create the archive; the collected diagnostics are in %s"
+msgstr ""

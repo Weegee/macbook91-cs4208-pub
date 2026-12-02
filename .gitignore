@@ -6,6 +6,8 @@
 # makepkg work area they are built in.
 /dist/
 /build/
+# Compiled message catalogs of a checkout (make locale).
+/locale/
 # A makepkg run directly in packaging/arch, and the staged inputs of an
 # earlier make-package.sh.
 packaging/arch/pkg/

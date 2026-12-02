@@ -65,61 +65,69 @@ KERNEL_SERIES=/usr/lib/$PKG/kernel-series
 #   Abweichung von MOD-5: one level of detail. Every check row is the answer,
 #     and the failure archive needs all of them.
 PROG=macbook91-audio-verify
+# Texts for people are translatable (gettext): the source is English, the
+# German catalog is po/de.po. The language comes from LANGUAGE, LC_ALL,
+# LC_MESSAGES or LANG. An installed tool finds its catalog under
+# /usr/share/locale; a checkout under locale/ next to tools/ (make locale).
+# Check names and details, the diagnostic archive and the PASS/FAIL words
+# stay English: they are evidence that docs and bug reports quote.
+TEXTDOMAIN=$PROG
+if [ -z "${TEXTDOMAINDIR:-}" ] && [ -d "$(dirname "$(readlink -f "$0")")/../locale" ]; then
+	TEXTDOMAINDIR=$(dirname "$(readlink -f "$0")")/../locale
+fi
+export TEXTDOMAIN
+[ -z "${TEXTDOMAINDIR:-}" ] || export TEXTDOMAINDIR
+# Without the gettext tools the English source text stays.
+command -v gettext >/dev/null 2>&1 || gettext() { [ "${1:-}" != -- ] || shift; printf '%s' "$1"; }
+command -v ngettext >/dev/null 2>&1 || ngettext() { if [ "$3" = 1 ]; then printf '%s' "$1"; else printf '%s' "$2"; fi; }
 # make install writes the package version here; a checkout reads VERSION
 # next to tools/.
 VERSION='@PKGVER@'
 DOCS_URL=https://github.com/Weegee/macbook91-cs4208-pub
 
 usage() {
-	cat <<USAGE
-Usage: $PROG [OPTIONS]
-
-Checks MacBook9,1 (A1534) audio after macbook91-cs4208-dkms is installed:
+	printf "$(gettext 'Usage: %s [OPTIONS]')\n\n" "$PROG"
+	printf '%s\n\n' "$(gettext 'Checks MacBook9,1 (A1534) audio after macbook91-cs4208-dkms is installed:
 software checks first, then short listening checks. Prints one PASS or FAIL
-verdict and, on FAIL, writes one diagnostic archive.
-
-Examples:
-  $PROG
-      full check; asks before it plays or records
-  $PROG --no-sound
-      software checks only; plays and records nothing
-
-Options:
-  -y, --yes          answer every question with yes (the tones still play;
+verdict and, on FAIL, writes one diagnostic archive.')"
+	printf '%s\n' "$(gettext 'Examples:')"
+	printf '  %s\n' "$PROG"
+	printf '%s\n' "$(gettext '      full check; asks before it plays or records')"
+	printf '  %s --no-sound\n' "$PROG"
+	printf '%s\n\n' "$(gettext '      software checks only; plays and records nothing')"
+	printf '%s\n' "$(gettext 'Options:')"
+	printf '%s\n' "$(gettext '  -y, --yes          answer every question with yes (the tones still play;
                      the listening checks still need a terminal)
       --no-sound     skip the listening checks: speaker, microphone, headphones
       --no-input     ask nothing; the listening checks are reported as SKIPPED
       --color=WHEN   colour: auto, always or never
       --no-color     same as --color=never
   -h, --help         show this help
-  -V, --version      show the version
-
-Environment:
-  MACBOOK91_AUDIO_VERIFY_COLOR   auto, always or never (default auto)
+  -V, --version      show the version')"
+	printf '\n%s\n' "$(gettext 'Environment:')"
+	printf '%s\n' "$(gettext '  MACBOOK91_AUDIO_VERIFY_COLOR   auto, always or never (default auto)
   NO_COLOR                       not empty: no colour
   XDG_STATE_HOME                 base of the state directory
-                                 (default ~/.local/state)
-
-Files:
-  \$XDG_STATE_HOME/$PKG/diagnostics
-      where the failure archive is kept
-
-Exit status:
-  0    no check failed (the last line says if listening checks were skipped)
+                                 (default ~/.local/state)')"
+	printf '\n%s\n' "$(gettext 'Files:')"
+	printf '  $XDG_STATE_HOME/%s/diagnostics\n' "$PKG"
+	printf '%s\n' "$(gettext '      where the failure archive is kept')"
+	printf '\n%s\n' "$(gettext 'Exit status:')"
+	printf '%s\n' "$(gettext '  0    no check failed (the last line says if listening checks were skipped)
   1    at least one check failed
   2    usage error
   130  interrupted with Ctrl+C
-  143  terminated with SIGTERM
-
-Docs and bug reports: $DOCS_URL
-USAGE
+  143  terminated with SIGTERM')"
+	printf '\n'
+	printf "$(gettext 'Docs and bug reports: %s')\n" "$DOCS_URL"
 }
 
 version() {
 	if [ "${VERSION#@}" != "$VERSION" ]; then
 		VERSION=$(cat "$(dirname "$0")/../VERSION" 2>/dev/null) || VERSION=unknown
 	fi
-	printf '%s (%s) %s\nLicense: GPL-3.0-or-later\n' "$PROG" "$PACMAN_PKG" "$VERSION"
+	printf '%s (%s) %s\n' "$PROG" "$PACMAN_PKG" "$VERSION"
+	printf '%s\n' "$(gettext 'License: GPL-3.0-or-later')"
 }
 
 COLOR=${MACBOOK91_AUDIO_VERIFY_COLOR:-auto}
@@ -133,9 +141,9 @@ use_color() {
 	[ "${TERM:-dumb}" != dumb ] && [ -t "$1" ]
 }
 E_ERR='' E_WARN='' E_0=''
-err()  { printf '%s: %serror:%s %s\n' "$PROG" "$E_ERR" "$E_0" "$*" >&2; }
-warn() { printf '%s: %swarning:%s %s\n' "$PROG" "$E_WARN" "$E_0" "$*" >&2; }
-note() { printf '%s: note: %s\n' "$PROG" "$*" >&2; }
+err()  { printf '%s: %s%s%s %s\n' "$PROG" "$E_ERR" "$(gettext 'error:')" "$E_0" "$*" >&2; }
+warn() { printf '%s: %s%s%s %s\n' "$PROG" "$E_WARN" "$(gettext 'warning:')" "$E_0" "$*" >&2; }
+note() { printf '%s: %s %s\n' "$PROG" "$(gettext 'note:')" "$*" >&2; }
 
 # suggest TYPED: print the known option TYPED looks like, if any (HIL-6).
 suggest() {
@@ -167,13 +175,13 @@ while [ $# -gt 0 ]; do
 		--color=*)
 			COLOR=${1#*=}
 			case $COLOR in auto|always|never) ;;
-				*) bad "--color expects auto, always or never, not '$COLOR'"; COLOR=auto ;;
+				*) bad "$(printf "$(gettext "%s expects auto, always or never, not '%s'")" --color "$COLOR")"; COLOR=auto ;;
 			esac ;;
 		--no-color) COLOR=never ;;
-		--) shift; [ $# -eq 0 ] || bad "unexpected argument '$1'"; break ;;
+		--) shift; [ $# -eq 0 ] || bad "$(printf "$(gettext "unexpected argument '%s'")" "$1")"; break ;;
 		-[!-]?*) set -- "${1:0:2}" "-${1:2}" "${@:2}"; continue ;;
-		-*) bad "unknown option '$1'" "$(suggest "$1")" ;;
-		*) bad "unexpected argument '$1'" ;;
+		-*) bad "$(printf "$(gettext "unknown option '%s'")" "$1")" "$(suggest "$1")" ;;
+		*) bad "$(printf "$(gettext "unexpected argument '%s'")" "$1")" ;;
 	esac
 	shift
 done
@@ -188,8 +196,8 @@ if use_color 2; then
 fi
 if [ -n "$BAD" ]; then
 	err "$BAD"
-	[ -z "$BAD_HINT" ] || printf 'Did you mean: %s %s\n' "$PROG" "$BAD_HINT" >&2
-	printf 'Help: %s --help\n' "$PROG" >&2
+	[ -z "$BAD_HINT" ] || printf "$(gettext 'Did you mean: %s %s')\n" "$PROG" "$BAD_HINT" >&2
+	printf "$(gettext 'Help: %s --help')\n" "$PROG" >&2
 	exit 2
 fi
 
@@ -204,8 +212,9 @@ trap '[ -z "${BG_CAP_PID:-}" ] || kill "$BG_CAP_PID" 2>/dev/null; rm -rf "$RUNTM
 # A trap on INT or TERM that only cleans up lets bash carry on with the next
 # command. End the run instead, and say so (SIG-1, SIG-4); the EXIT trap above
 # then removes $RUNTMP.
-trap 'printf "\n%s: cancelled\n" "$PROG" >&2; exit 130' INT
-trap 'printf "\n%s: cancelled\n" "$PROG" >&2; exit 143' TERM
+MSG_CANCELLED=$(gettext 'cancelled')
+trap 'printf "\n%s: %s\n" "$PROG" "$MSG_CANCELLED" >&2; exit 130' INT
+trap 'printf "\n%s: %s\n" "$PROG" "$MSG_CANCELLED" >&2; exit 143' TERM
 
 # --- output -----------------------------------------------------------------
 
@@ -394,14 +403,14 @@ kernel_log() {
 
 # --- 1. machine identity ----------------------------------------------------
 
-section "1. Machine"
+section "$(gettext '1. Machine')"
 
 # Running under sudo is neither needed nor helpful: every check here works
 # unprivileged, while root loses the user's PipeWire session, so the sink,
 # tone, microphone and headphone checks all get skipped.
 if [ "$(id -u)" = 0 ]; then
-	warn "running as root, so PipeWire and the listening checks will be skipped"
-	printf '  Run it again as your normal user, without sudo, for the full check.\n' >&2
+	warn "$(gettext 'running as root, so PipeWire and the listening checks will be skipped')"
+	printf '  %s\n' "$(gettext 'Run it again as your normal user, without sudo, for the full check.')" >&2
 fi
 
 DMI_VENDOR=$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null || echo '')
@@ -425,7 +434,7 @@ fi
 
 # --- 2. codec ---------------------------------------------------------------
 
-section "2. Codec"
+section "$(gettext '2. Codec')"
 
 CODEC_FILE=""
 for c in /proc/asound/card*/codec#*; do
@@ -450,7 +459,7 @@ fi
 
 # --- 3. module identity -----------------------------------------------------
 
-section "3. Module"
+section "$(gettext '3. Module')"
 
 SYSMOD=/sys/module/snd_hda_codec_cs420x
 if [ -d "$SYSMOD" ]; then
@@ -503,7 +512,7 @@ fi
 
 # --- 4. A1534 path selected and initialised ---------------------------------
 
-section "4. A1534 path"
+section "$(gettext '4. A1534 path')"
 
 # Primary proof is hardware state, not the log: only this driver's
 # build_pcms binds a PCM to the digital speaker converter 0x0a. The stock
@@ -609,7 +618,7 @@ fi
 
 # --- 5. ALSA exposure -------------------------------------------------------
 
-section "5. ALSA"
+section "$(gettext '5. ALSA')"
 
 CARD=$(awk '/CS4208|HDA Intel PCH/{print $1; exit}' /proc/asound/cards 2>/dev/null)
 CARD=${CARD:-0}
@@ -647,7 +656,7 @@ fi
 
 # --- 6. PipeWire exposure ---------------------------------------------------
 
-section "6. PipeWire / WirePlumber"
+section "$(gettext '6. PipeWire / WirePlumber')"
 
 if have wpctl && wpctl status >/dev/null 2>&1; then
 	# wpctl status always prints "Sinks:" headings, so its text cannot decide
@@ -748,7 +757,7 @@ fi
 
 # --- 7. HDMI (only when actually connected) ---------------------------------
 
-section "7. HDMI"
+section "$(gettext '7. HDMI')"
 
 ELD_FOUND=0
 for e in /proc/asound/card*/eld#*; do
@@ -763,7 +772,7 @@ done
 
 # --- 8. suspend configuration ----------------------------------------------
 
-section "8. Suspend"
+section "$(gettext '8. Suspend')"
 
 MEM_SLEEP=$(cat /sys/power/mem_sleep 2>/dev/null || echo '')
 case "$MEM_SLEEP" in
@@ -774,7 +783,7 @@ esac
 
 # --- 9. acoustic checks, only if the software gates passed ------------------
 
-section "9. Listening checks"
+section "$(gettext '9. Listening checks')"
 
 # --no-sound is checked first: when the caller asked for no sound, saying the
 # software gates are why nothing played is simply untrue, and a reason that is
@@ -797,14 +806,13 @@ elif [ ! -t 0 ] || [ ! -t 2 ]; then
 	emit SKIPPED "headphone hotplug" "no terminal to ask the user"
 else
 	{
-		printf '\n  A short, quiet test tone (440 Hz at 12%% of full scale) will play\n'
-		printf '  on the internal speakers. Unplug headphones first.\n'
-		printf '\n'
-		printf '  Note: this speaker path has no hardware volume control, so the\n'
-		printf '  desktop slider only works when software volume is enabled for the\n'
-		printf '  card. This package ships that configuration.\n\n'
+		printf '\n%s\n\n' "$(gettext '  A short, quiet test tone (440 Hz at 12% of full scale) will play
+  on the internal speakers. Unplug headphones first.')"
+		printf '%s\n\n' "$(gettext '  Note: this speaker path has no hardware volume control, so the
+  desktop slider only works when software volume is enabled for the
+  card. This package ships that configuration.')"
 	} >&2
-	if ask "Ready to play the test tone?"; then
+	if ask "$(gettext 'Ready to play the test tone?')"; then
 		# Target the internal device explicitly rather than the desktop
 		# default sink, and keep the level moderate: these are small
 		# internal speakers.
@@ -814,7 +822,7 @@ else
 			# Never blame the hardware for a tone we failed to play.
 			emit FAIL "speaker tone" \
 			     "could not play to $PCM_HW: ${TONE_ERR:-unknown error} (no tone was produced; this is not evidence about the speakers)"
-		elif ask "Did you hear the tone from the internal speakers?"; then
+		elif ask "$(gettext 'Did you hear the tone from the internal speakers?')"; then
 			emit PASS "speaker tone" "user confirmed audible"
 		else
 			emit FAIL "speaker tone" "tone played to $PCM_HW but user reported no sound"
@@ -825,9 +833,9 @@ else
 
 	# Microphone: software checks signal level automatically, the user
 	# confirms it was really their voice.
-	if ask "Test the microphone? (you will be asked to speak for 3 seconds)"; then
+	if ask "$(gettext 'Test the microphone? (you will be asked to speak for 3 seconds)')"; then
 		REC="$RUNTMP/mb91mic.wav"
-		printf '  Speak now...\n' >&2
+		printf '  %s\n' "$(gettext 'Speak now...')" >&2
 		ARECORD_ERR=""
 		ARECORD_OK=0
 		# Retry EBUSY the same way the tone path does: PipeWire can still be
@@ -857,7 +865,7 @@ else
 			fi
 		fi
 		rm -f "$REC"   # never archived, never kept; also covered by the exit trap
-		if ask "Was that your own voice through the internal microphone?"; then
+		if ask "$(gettext 'Was that your own voice through the internal microphone?')"; then
 			emit PASS "microphone source" "user confirmed"
 		else
 			emit FAIL "microphone source" "user did not confirm"
@@ -869,11 +877,11 @@ else
 	# Headphone hotplug: plug and unplug observed automatically; the ear only confirms where a quiet tone came out.
 	if [ -z "$(hp_jack_numid)" ]; then
 		emit SKIPPED "headphone hotplug" "no headphone jack control on this card"
-	elif ask "Test headphone hotplug? (you will plug and unplug once)"; then
+	elif ask "$(gettext 'Test headphone hotplug? (you will plug and unplug once)')"; then
 		# The jack must read empty first: headphones that are already in pass
 		# the plug poll below at once, and no plug is observed at all.
 		if [ "$(jack_state)" != off ]; then
-			printf '  Unplug the headphones first...\n' >&2
+			printf '  %s\n' "$(gettext 'Unplug the headphones first...')" >&2
 		fi
 		HP_OK=0
 		if ! wait_jack_state off 30; then
@@ -885,7 +893,7 @@ else
 			# (docs/INCIDENT-20261019.md).
 			start_bg_capture || emit SKIPPED "capture survives the headphone plug" \
 				"no capture on hw:${CARD},0: ${BG_CAP_ERR:-unknown error}"
-			printf '  Plug the headphones in now...\n' >&2
+			printf '  %s\n' "$(gettext 'Plug the headphones in now...')" >&2
 			for _ in $(seq 1 30); do
 				# Re-read each poll: the jack state changes while we wait.
 				if [ "$(jack_state)" = on ]; then
@@ -905,18 +913,18 @@ else
 			emit PASS "headphone jack detected automatically" "HP pin $HP_PIN reports output"
 			[ -z "$BG_CAP_PID" ] || bg_capture_check "capture survives the headphone plug"
 			stop_bg_capture
-			printf '  A quiet tone (3%% of full scale) plays in the headphones now.\n' >&2
+			printf '  %s\n' "$(gettext 'A quiet tone (3% of full scale) plays in the headphones now.')" >&2
 			if ! play_quiet_tone "$HP_TONE_AMP"; then
 				emit FAIL "headphone tone" \
 				     "could not play to $PCM_HW: ${TONE_ERR:-unknown error} (no tone was produced; this is not evidence about the headphones)"
-			elif ask "Did you hear the tone in the headphones?"; then
+			elif ask "$(gettext 'Did you hear the tone in the headphones?')"; then
 				emit PASS "headphone tone" "user confirmed"
 			else
 				emit FAIL "headphone tone" "user did not hear it in the headphones"
 			fi
 			start_bg_capture || emit SKIPPED "capture survives the headphone unplug" \
 				"no capture on hw:${CARD},0: ${BG_CAP_ERR:-unknown error}"
-			printf '  Now unplug the headphones...\n' >&2
+			printf '  %s\n' "$(gettext 'Now unplug the headphones...')" >&2
 			HP_OFF=0
 			for _ in $(seq 1 30); do
 				if [ "$(jack_state)" = off ]; then
@@ -937,7 +945,7 @@ else
 				if ! play_quiet_tone; then
 					emit FAIL "speakers after unplug" \
 					     "could not play to $PCM_HW: ${TONE_ERR:-unknown error} (no tone was produced; this is not evidence about the speakers)"
-				elif ask "Did the tone come from the internal speakers again?"; then
+				elif ask "$(gettext 'Did the tone come from the internal speakers again?')"; then
 					emit PASS "speakers after unplug" "user confirmed"
 				else
 					emit FAIL "speakers after unplug" "user did not hear the speakers"
@@ -951,7 +959,7 @@ fi
 
 # --- 10. verdict and, on failure, one diagnostic archive --------------------
 
-section "Result"
+section "$(gettext 'Result')"
 
 PASS_N=0; FAIL_N=0; SKIP_N=0
 for r in "${RESULTS[@]}"; do
@@ -961,7 +969,7 @@ for r in "${RESULTS[@]}"; do
 		*)    SKIP_N=$((SKIP_N+1)) ;;
 	esac
 done
-printf '  %d passed, %d failed, %d skipped\n\n' "$PASS_N" "$FAIL_N" "$SKIP_N"
+printf "  $(gettext '%d passed, %d failed, %d skipped')\n\n" "$PASS_N" "$FAIL_N" "$SKIP_N"
 
 # A run whose listening checks were skipped proved the software path only.
 LISTEN_SKIP_N=0
@@ -973,17 +981,17 @@ for r in "${RESULTS[@]}"; do
 done
 if [ "$FAIL_N" -eq 0 ]; then
 	if [ "$LISTEN_SKIP_N" -gt 0 ]; then
-		LISTEN_WORD=checks
-		[ "$LISTEN_SKIP_N" -ne 1 ] || LISTEN_WORD=check
-		printf '  %sPASS%s  software checks passed; %d listening %s skipped, so the sound itself is not verified\n\n' \
-		       "$C_OK" "$C_0" "$LISTEN_SKIP_N" "$LISTEN_WORD"
+		printf '  %sPASS%s  ' "$C_OK" "$C_0"
+		printf "$(ngettext 'software checks passed; %d listening check skipped, so the sound itself is not verified' \
+			'software checks passed; %d listening checks skipped, so the sound itself is not verified' \
+			"$LISTEN_SKIP_N")\n\n" "$LISTEN_SKIP_N"
 	else
-		printf '  %sPASS%s  MacBook9,1 audio verified\n\n' "$C_OK" "$C_0"
+		printf '  %sPASS%s  %s\n\n' "$C_OK" "$C_0" "$(gettext 'MacBook9,1 audio verified')"
 	fi
 	exit 0
 fi
 
-printf '  %sFAIL%s  see the diagnostic archive below\n' "$C_NO" "$C_0"
+printf '  %sFAIL%s  %s\n' "$C_NO" "$C_0" "$(gettext 'see the diagnostic archive below')"
 
 PKGVER=$( { pacman -Q "$PACMAN_PKG" 2>/dev/null \
             || pacman -Q "$PKG" 2>/dev/null; } | awk '{print $2}' )
@@ -1048,8 +1056,8 @@ if tar -C "$(dirname "$OUT")" -caf "$ARCHIVE" "$(basename "$OUT")" 2>/dev/null; 
 	fi
 	rmdir "$ARCHIVE_STAGE" 2>/dev/null || true   # empty once the archive moved to $KEEP
 	printf '        %s\n\n' "$ARCHIVE"
-	note "the archive contains no audio recording and no credentials; 30-wpctl.txt names every audio device PipeWire knows, so read it before you share it"
+	note "$(gettext 'the archive contains no audio recording and no credentials; 30-wpctl.txt names every audio device PipeWire knows, so read it before you share it')"
 else
-	err "could not create the archive; the collected diagnostics are in $OUT"
+	err "$(printf "$(gettext 'could not create the archive; the collected diagnostics are in %s')" "$OUT")"
 fi
 exit 1

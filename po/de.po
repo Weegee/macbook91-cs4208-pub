@@ -1,0 +1,224 @@
+# German translation of macbook91-audio-verify.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Weegee
+# This file is distributed under the same license as the macbook91-cs4208 package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: macbook91-cs4208\n"
+"Report-Msgid-Bugs-To: https://github.com/Weegee/macbook91-cs4208-pub\n"
+"POT-Creation-Date: 2026-12-02 02:58+0100\n"
+"PO-Revision-Date: 2026-12-02 02:58+0100\n"
+"Last-Translator: Claude\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, sh-printf-format
+msgid "Usage: %s [OPTIONS]"
+msgstr "Aufruf: %s [OPTIONEN]"
+
+msgid ""
+"Checks MacBook9,1 (A1534) audio after macbook91-cs4208-dkms is installed:\n"
+"software checks first, then short listening checks. Prints one PASS or FAIL\n"
+"verdict and, on FAIL, writes one diagnostic archive."
+msgstr "Prüft den Ton des MacBook9,1 (A1534), nachdem macbook91-cs4208-dkms installiert\nist: erst Softwareprüfungen, dann kurze Hörprüfungen. Gibt ein Urteil PASS oder\nFAIL aus und schreibt bei FAIL ein Diagnosearchiv."
+
+msgid "Examples:"
+msgstr "Beispiele:"
+
+msgid "      full check; asks before it plays or records"
+msgstr "      volle Prüfung; fragt, bevor es etwas abspielt oder aufnimmt"
+
+msgid "      software checks only; plays and records nothing"
+msgstr "      nur Softwareprüfungen; spielt und nimmt nichts auf"
+
+msgid "Options:"
+msgstr "Optionen:"
+
+msgid ""
+"  -y, --yes          answer every question with yes (the tones still play;\n"
+"                     the listening checks still need a terminal)\n"
+"      --no-sound     skip the listening checks: speaker, microphone, headphones\n"
+"      --no-input     ask nothing; the listening checks are reported as SKIPPED\n"
+"      --color=WHEN   colour: auto, always or never\n"
+"      --no-color     same as --color=never\n"
+"  -h, --help         show this help\n"
+"  -V, --version      show the version"
+msgstr "  -y, --yes          jede Frage mit Ja beantworten (die Töne spielen trotzdem;\n                     die Hörprüfungen brauchen weiter ein Terminal)\n      --no-sound     Hörprüfungen überspringen: Lautsprecher, Mikrofon, Kopfhörer\n      --no-input     nichts fragen; die Hörprüfungen gelten als SKIPPED\n      --color=WHEN   Farbe: auto, always oder never\n      --no-color     wie --color=never\n  -h, --help         diese Hilfe anzeigen\n  -V, --version      die Version anzeigen"
+
+msgid "Environment:"
+msgstr "Umgebung:"
+
+msgid ""
+"  MACBOOK91_AUDIO_VERIFY_COLOR   auto, always or never (default auto)\n"
+"  NO_COLOR                       not empty: no colour\n"
+"  XDG_STATE_HOME                 base of the state directory\n"
+"                                 (default ~/.local/state)"
+msgstr "  MACBOOK91_AUDIO_VERIFY_COLOR   auto, always oder never (Standard auto)\n  NO_COLOR                       nicht leer: keine Farbe\n  XDG_STATE_HOME                 Basis des State-Ordners\n                                 (Standard ~/.local/state)"
+
+msgid "Files:"
+msgstr "Dateien:"
+
+msgid "      where the failure archive is kept"
+msgstr "      hier liegt das Archiv bei einem Fehler"
+
+msgid "Exit status:"
+msgstr "Beendigungsstatus:"
+
+msgid ""
+"  0    no check failed (the last line says if listening checks were skipped)\n"
+"  1    at least one check failed\n"
+"  2    usage error\n"
+"  130  interrupted with Ctrl+C\n"
+"  143  terminated with SIGTERM"
+msgstr "  0    keine Prüfung ist fehlgeschlagen (die letzte Zeile nennt übersprungene\n       Hörprüfungen)\n  1    mindestens eine Prüfung ist fehlgeschlagen\n  2    falsche Benutzung\n  130  mit Strg+C abgebrochen\n  143  mit SIGTERM beendet"
+
+#, sh-printf-format
+msgid "Docs and bug reports: %s"
+msgstr "Doku und Fehlermeldungen: %s"
+
+msgid "License: GPL-3.0-or-later"
+msgstr "Lizenz: GPL-3.0-or-later"
+
+msgid "error:"
+msgstr "Fehler:"
+
+msgid "warning:"
+msgstr "Warnung:"
+
+msgid "note:"
+msgstr "Hinweis:"
+
+#, sh-printf-format
+msgid "%s expects auto, always or never, not '%s'"
+msgstr "%s erwartet auto, always oder never, nicht '%s'"
+
+#, sh-printf-format
+msgid "unexpected argument '%s'"
+msgstr "unerwartetes Argument '%s'"
+
+#, sh-printf-format
+msgid "unknown option '%s'"
+msgstr "unbekannte Option '%s'"
+
+#, sh-printf-format
+msgid "Did you mean: %s %s"
+msgstr "Meintest du: %s %s"
+
+#, sh-printf-format
+msgid "Help: %s --help"
+msgstr "Hilfe: %s --help"
+
+msgid "cancelled"
+msgstr "abgebrochen"
+
+msgid "1. Machine"
+msgstr "1. Gerät"
+
+msgid "running as root, so PipeWire and the listening checks will be skipped"
+msgstr "läuft als root, deshalb werden PipeWire und die Hörprüfungen übersprungen"
+
+msgid "Run it again as your normal user, without sudo, for the full check."
+msgstr "Starte es für die volle Prüfung als normaler Benutzer ohne sudo erneut."
+
+msgid "2. Codec"
+msgstr "2. Codec"
+
+msgid "3. Module"
+msgstr "3. Modul"
+
+msgid "4. A1534 path"
+msgstr "4. A1534-Pfad"
+
+msgid "5. ALSA"
+msgstr "5. ALSA"
+
+msgid "6. PipeWire / WirePlumber"
+msgstr "6. PipeWire / WirePlumber"
+
+msgid "7. HDMI"
+msgstr "7. HDMI"
+
+msgid "8. Suspend"
+msgstr "8. Ruhezustand"
+
+msgid "9. Listening checks"
+msgstr "9. Hörprüfungen"
+
+msgid ""
+"  A short, quiet test tone (440 Hz at 12% of full scale) will play\n"
+"  on the internal speakers. Unplug headphones first."
+msgstr "  Gleich spielt ein kurzer, leiser Testton (440 Hz bei 12 % des Vollpegels)\n  über die internen Lautsprecher. Ziehe vorher die Kopfhörer ab."
+
+msgid ""
+"  Note: this speaker path has no hardware volume control, so the\n"
+"  desktop slider only works when software volume is enabled for the\n"
+"  card. This package ships that configuration."
+msgstr "  Hinweis: Dieser Lautsprecherpfad hat keine Hardware-Lautstärkeregelung.\n  Der Regler der Oberfläche wirkt nur, wenn die Software-Lautstärke für die\n  Karte aktiv ist. Dieses Paket liefert diese Einstellung mit."
+
+msgid "Ready to play the test tone?"
+msgstr "Bereit für den Testton?"
+
+msgid "Did you hear the tone from the internal speakers?"
+msgstr "Hast du den Ton aus den internen Lautsprechern gehört?"
+
+msgid "Test the microphone? (you will be asked to speak for 3 seconds)"
+msgstr "Mikrofon testen? (du sprichst 3 Sekunden lang)"
+
+msgid "Speak now..."
+msgstr "Sprich jetzt ..."
+
+msgid "Was that your own voice through the internal microphone?"
+msgstr "War das deine eigene Stimme über das interne Mikrofon?"
+
+msgid "Test headphone hotplug? (you will plug and unplug once)"
+msgstr "Kopfhörer-Hotplug testen? (du steckst einmal ein und aus)"
+
+msgid "Unplug the headphones first..."
+msgstr "Ziehe zuerst die Kopfhörer ab ..."
+
+msgid "Plug the headphones in now..."
+msgstr "Stecke jetzt die Kopfhörer ein ..."
+
+msgid "A quiet tone (3% of full scale) plays in the headphones now."
+msgstr "Jetzt spielt ein leiser Ton (3 % des Vollpegels) im Kopfhörer."
+
+msgid "Did you hear the tone in the headphones?"
+msgstr "Hast du den Ton im Kopfhörer gehört?"
+
+msgid "Now unplug the headphones..."
+msgstr "Ziehe jetzt die Kopfhörer ab ..."
+
+msgid "Did the tone come from the internal speakers again?"
+msgstr "Kam der Ton wieder aus den internen Lautsprechern?"
+
+msgid "Result"
+msgstr "Ergebnis"
+
+#, sh-printf-format
+msgid "%d passed, %d failed, %d skipped"
+msgstr "%d bestanden, %d fehlgeschlagen, %d übersprungen"
+
+#, sh-printf-format
+msgid "software checks passed; %d listening check skipped, so the sound itself is not verified"
+msgid_plural "software checks passed; %d listening checks skipped, so the sound itself is not verified"
+msgstr[0] "Softwareprüfungen bestanden; %d Hörprüfung übersprungen, der Ton selbst ist also nicht geprüft"
+msgstr[1] "Softwareprüfungen bestanden; %d Hörprüfungen übersprungen, der Ton selbst ist also nicht geprüft"
+
+msgid "MacBook9,1 audio verified"
+msgstr "Ton des MacBook9,1 geprüft"
+
+msgid "see the diagnostic archive below"
+msgstr "das Diagnosearchiv steht unten"
+
+msgid "the archive contains no audio recording and no credentials; 30-wpctl.txt names every audio device PipeWire knows, so read it before you share it"
+msgstr "das Archiv enthält keine Tonaufnahme und keine Zugangsdaten; 30-wpctl.txt nennt jedes Audiogerät, das PipeWire kennt, lies es also, bevor du es weitergibst"
+
+#, sh-printf-format
+msgid "could not create the archive; the collected diagnostics are in %s"
+msgstr "das Archiv konnte nicht erstellt werden; die gesammelten Diagnosedaten liegen in %s"
+

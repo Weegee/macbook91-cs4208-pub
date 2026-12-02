@@ -35,7 +35,7 @@ FETCH_ARGS ?= --all
 
 SRCDIR = $(DESTDIR)$(PREFIX)/src/$(MODNAME)-$(VERSION)
 
-.PHONY: install dist srcinfo arch-pkg arch-pkg-dev
+.PHONY: install locale pot dist srcinfo arch-pkg arch-pkg-dev
 
 install:
 	install -dm755 "$(SRCDIR)"
@@ -66,6 +66,14 @@ install:
 		"$(DESTDIR)$(PREFIX)/bin/macbook91-audio-verify"
 	sed -i "s/^VERSION='@PKGVER@'/VERSION='$(VERSION)'/" \
 		"$(DESTDIR)$(PREFIX)/bin/macbook91-audio-verify"
+
+	# The verifier's translated messages: one catalog per po/<lang>.po,
+	# compiled here, found by gettext under <prefix>/share/locale.
+	for po in po/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		install -dm755 "$(DESTDIR)$(PREFIX)/share/locale/$$lang/LC_MESSAGES"; \
+		msgfmt --check -o "$(DESTDIR)$(PREFIX)/share/locale/$$lang/LC_MESSAGES/macbook91-audio-verify.mo" "$$po"; \
+	done
 
 	# Card policy for this machine. NOT optional, for two independent reasons:
 	# the internal speaker path has no hardware volume control, so without the
@@ -100,6 +108,24 @@ install:
 	find "$(DESTDIR)$(PREFIX)/src" -type f -exec chmod 644 {} +
 	find "$(DESTDIR)$(PREFIX)/src" -type d -exec chmod 755 {} +
 	chmod 644 "$(DESTDIR)$(PREFIX)/share/doc/$(NAME)/README.md"
+
+# A checkout finds its catalogs in locale/ next to tools/ (gitignored).
+locale:
+	for po in po/*.po; do \
+		lang=$$(basename "$$po" .po); \
+		mkdir -p "locale/$$lang/LC_MESSAGES"; \
+		msgfmt --check -o "locale/$$lang/LC_MESSAGES/macbook91-audio-verify.mo" "$$po"; \
+	done
+
+# Refresh the template and merge it into the catalogs after a text change.
+pot:
+	xgettext -L Shell --from-code=UTF-8 --no-location --package-name=macbook91-cs4208 \
+		--msgid-bugs-address=https://github.com/Weegee/macbook91-cs4208-pub \
+		-o po/macbook91-audio-verify.pot tools/macbook91-audio-verify
+	sed -i -e '1s/.*/# Message template of macbook91-audio-verify./' \
+		-e '2s/.*/# SPDX-License-Identifier: GPL-3.0-or-later/' \
+		-e 's/^"Language-Team: .*/"Language-Team: LANGUAGE\\n"/' po/macbook91-audio-verify.pot
+	for po in po/*.po; do msgmerge -q --update "$$po" po/macbook91-audio-verify.pot; done
 
 dist:
 	packaging/fetch-upstream.sh $(FETCH_ARGS)

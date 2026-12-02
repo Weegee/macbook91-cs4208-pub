@@ -10,9 +10,11 @@ pkgbase = macbook91-cs4208-dkms
 	license = GPL-3.0-or-later
 	license = LGPL-2.1-or-later
 	makedepends = make
+	makedepends = gettext
 	optdepends = linux-cachyos-headers: build the module for the current CachyOS kernel as well
 	optdepends = alsa-utils: required by macbook91-audio-verify for playback and capture checks
 	optdepends = sox: lets macbook91-audio-verify measure microphone level automatically
+	optdepends = gettext: lets macbook91-audio-verify print its messages in German
 	provides = macbook91-cs4208=20261119.01
 	conflicts = macbook91-cs4208
 	replaces = macbook91-cs4208

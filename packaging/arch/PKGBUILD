@@ -62,11 +62,13 @@ replaces=("$_pkgname")
 # checked at build time, and the built package carries them all the same.
 optdepends=('linux-cachyos-headers: build the module for the current CachyOS kernel as well'
             'alsa-utils: required by macbook91-audio-verify for playback and capture checks'
-            'sox: lets macbook91-audio-verify measure microphone level automatically')
+            'sox: lets macbook91-audio-verify measure microphone level automatically'
+            'gettext: lets macbook91-audio-verify print its messages in German')
 
-# make, for package(), is the only tool makepkg needs; the module itself is built
-# by DKMS on the target machine, with the dependencies package() declares.
-makedepends=('make')
+# make, for package(), and gettext (msgfmt compiles the message catalogs) are
+# the only tools makepkg needs; the module itself is built by DKMS on the
+# target machine, with the dependencies package() declares.
+makedepends=('make' 'gettext')
 
 # One source: the reproducible tarball `make dist` writes to dist/. makepkg
 # downloads nothing, and every DKMS rebuild after installation touches no

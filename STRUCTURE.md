@@ -25,6 +25,12 @@ src/cs420x-a1534/   the DKMS module. This directory is what ships: it is
 tools/              measurement and diagnostic tools, development-side.
                     macbook91-audio-verify is the exception - it is packaged
                     to /usr/bin by the root Makefile's install target.
+po/                 message catalogs of macbook91-audio-verify (gettext):
+                    macbook91-audio-verify.pot is the template, de.po the German
+                    catalog. `make locale` compiles them into locale/ (gitignored)
+                    for a checkout; `make install` ships them under share/locale.
+                    German docs sit next to the English ones: README.de.md and
+                    docs/de/.
 tests/              hermetic regression tests: no root, no hardware, no sound.
 Makefile, VERSION   the package contract: `make dist` writes the
                     reproducible source tarball dist/NAME-VERSION.tar,
