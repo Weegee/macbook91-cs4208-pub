@@ -29,6 +29,8 @@ po/                 message catalogs of macbook91-audio-verify (gettext):
                     macbook91-audio-verify.pot is the template, de.po the German
                     catalog. `make locale` compiles them into locale/ (gitignored)
                     for a checkout; `make install` ships them under share/locale.
+                    po/mkdist/ holds template and German catalog of
+                    packaging/mkdist.py (a developer tool, not installed).
                     German docs sit next to the English ones: README.de.md and
                     docs/de/.
 tests/              hermetic regression tests: no root, no hardware, no sound.
