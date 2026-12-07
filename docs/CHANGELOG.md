@@ -1,5 +1,7 @@
 # Changelog
 
+[Deutsch](de/CHANGELOG.md)
+
 Versions have the form YYYYMMDD.NN (release date, NN counts releases that
 day); the last section summarises the earlier numbering. Only
 `release/20261115.01/` and `release/20261119.01/` are part of this repository;

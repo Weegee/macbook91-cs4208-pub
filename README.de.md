@@ -50,7 +50,7 @@ sudo pacman -R macbook91-cs4208-dkms
 | --- | --- |
 | Interne Lautsprecher | vier Kanäle über Wandler `0x0a` → Pin `0x1d`, 44,1 kHz, 16 Bit |
 | Kopfhörer | Wandler `0x02` → Pin `0x10`, mit Hotplug in beide Richtungen |
-| Mikrofon | intern, wie im generischen Pfad; ein Headset-Mikrofon wird nicht erkannt (`docs/HEADSET-MIC.md`, englisch) |
+| Mikrofon | intern, wie im generischen Pfad; ein Headset-Mikrofon wird nicht erkannt (`docs/de/HEADSET-MIC.md`) |
 | Tiefschlaf | die Lautsprecher funktionieren nach S3 weiter |
 | Rückweg | `pacman -R` und Neustart bringen den Standard-Codec zurück |
 
@@ -77,7 +77,7 @@ ist nicht gelaufen. HDMI ist nicht Teil des Umfangs. Je Release und Kernel:
 | --- | --- |
 | Installation im Detail, Entfernen, was nicht gelaufen ist | `docs/de/INSTALL.md` |
 | was auf Hardware gelaufen ist | `docs/de/WHAT-IS-PROVEN.md` |
-| was sich je Release geändert hat | `docs/CHANGELOG.md` (englisch) |
+| was sich je Release geändert hat | `docs/de/CHANGELOG.md` |
 | warum die Lautsprecher verstummten | `docs/entwicklung/SUSPEND-DEFECT.md`, `docs/ROOT-CAUSE.md` (englisch) |
 | Bauen, Werkzeuge, Tests, Release, Aufbau | `docs/entwicklung/BUILD.md`, `docs/RELEASING.md`, `STRUCTURE.md` (englisch) |
 
@@ -97,4 +97,4 @@ und nenne Kernel (`uname -r`), Paketversion (`pacman -Q macbook91-cs4208-dkms`)
 und die Ausgabe von `macbook91-audio-verify`.
 
 Das Modul stammt vom Mainline-`cs420x.c` ab (GPL-2.0-or-later); alles andere ist
-GPL-3.0-or-later, mit benannten Ausnahmen: `docs/LICENSING.md`.
+GPL-3.0-or-later, mit benannten Ausnahmen: `docs/de/LICENSING.md`.

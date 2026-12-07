@@ -44,7 +44,7 @@ Hardware gelaufen:** Die Ergebnisse unter 6.18 und 7.2 stammen von 20261020.03 u
 20261020.01. Das Tarball unterscheidet sich von 20261020.03 nur in Kommentaren,
 Zuordnung, Lizenzköpfen und Dateien ohne Code (Version, Pins, READMEs,
 Herkunftsnotizen); der Modulcode ist gleich (die Kennung der Quelle ändert sich,
-`docs/CHANGELOG.md`). HDMI liegt bewusst außerhalb des geprüften Umfangs: Dieses
+`docs/de/CHANGELOG.md`). HDMI liegt bewusst außerhalb des geprüften Umfangs: Dieses
 Gerät hängt praktisch nie an einem externen Bildschirm. Der in
 `docs/AMPLIFIER-PROTOCOL.md` beschriebene I2C-Transport zum Verstärker ist **kein**
 funktionierendes Messinstrument: Er kann eine belegte I2C-Adresse nicht von einer

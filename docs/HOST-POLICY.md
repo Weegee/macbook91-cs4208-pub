@@ -1,5 +1,7 @@
 # Host audio policy: power_save and RTKit
 
+[Deutsch](de/HOST-POLICY.md)
+
 Written 2026-10-14 in answer to a handoff from the macbook91-hw-fixes project, which reviewed
 `journalctl -b -p4` on the test machine. Both questions concern host configuration that this package does not own.
 Labels: **VERIFIED** = read or measured on the MacBook9,1 with the command named; **NOT VERIFIED** =

@@ -1,5 +1,7 @@
 # Headset microphone: not detected
 
+[Deutsch](de/HEADSET-MIC.md)
+
 **Status: open. Calls use the internal microphone even with a four-pole
 headset plugged in. Nothing here changes the driver; the probe below has not
 been run.**

@@ -1,5 +1,7 @@
 # Provenance and licensing
 
+[Deutsch](de/LICENSING.md)
+
 The module derives from mainline `sound/hda/codecs/cirrus/cs420x.c`; the
 local delta is kept small, gated, and recorded in
 `src/cs420x-a1534/local-changes.patch`.
