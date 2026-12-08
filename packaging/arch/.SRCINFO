@@ -19,7 +19,7 @@ pkgbase = macbook91-cs4208-dkms
 	conflicts = macbook91-cs4208
 	replaces = macbook91-cs4208
 	source = macbook91-cs4208-dkms-20261208.01.tar
-	sha256sums = b14e69eb14079e418dc31f2d075644403c7ef76d67a3165fb55d982168667725
+	sha256sums = fdee0177b0b7090a19a6df9b43df0f7802d9fba89065fccb3158df0f7e69a01a
 
 pkgname = macbook91-cs4208-dkms
 	depends = dkms

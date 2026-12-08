@@ -91,7 +91,7 @@ makedepends=('make' 'gettext')
 # inside the package and are enforced by the Makefile's `check` target, and
 # what they establish is integrity of the installed copy, not origin.
 source=("$pkgname-$pkgver.tar")
-sha256sums=('b14e69eb14079e418dc31f2d075644403c7ef76d67a3165fb55d982168667725')
+sha256sums=('fdee0177b0b7090a19a6df9b43df0f7802d9fba89065fccb3158df0f7e69a01a')
 
 # The installation itself is the root Makefile's `install` target, so the
 # same file list is used by this package and by anyone installing from the
