@@ -9,6 +9,10 @@
 #
 set -uo pipefail
 
+# Last stage of a pipeline instead of `grep -q`: it reads all input before it
+# matches, so under pipefail the producer cannot fail on SIGPIPE (SC2337).
+match_all() { local all; all=$(cat); grep "$@" <<<"$all"; }
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PROG=run-tests.sh
 
@@ -293,7 +297,7 @@ fi
 # Match code, not the comment that explains why we avoid it: C comment lines
 # start with whitespace then '*' or '/*'. (This is the fourth time a check of
 # mine matched its own explanatory comment - hence the shared helper below.)
-if grep -vE '^[[:space:]]*(\*|/\*|//)' "$SRC/a1534_pcm.h" | grep -q 'power_state.event'; then
+if grep -vE '^[[:space:]]*(\*|/\*|//)' "$SRC/a1534_pcm.h" | match_all -q 'power_state.event'; then
 	no "resume replay does not key off power_state.event" \
 	   "power_state is reset to PMSG_ON by the core and is not a reliable signal"
 else
@@ -516,7 +520,7 @@ if [ -z "$RESTORE_BODY" ]; then
 	no "restore does not read back on the resume path" \
 	   "a1534_snapshot_restore() not found in a1534_snapshot.h; this check would pass on nothing"
 elif printf '%s\n' "$RESTORE_BODY" | grep -vE '^[[:space:]]*(\*|/\*|//)' |
-     grep -qE 'cs_vendor_coef_get|snd_hda_codec_read'; then
+     match_all -qE 'cs_vendor_coef_get|snd_hda_codec_read'; then
 	no "restore does not read back on the resume path" \
 	   "a resume-time coefficient read is answered from a stale cache"
 else
@@ -805,7 +809,7 @@ else
 fi
 # $startdir is deprecated (PKGBUILD(5)) and reaches outside the tarball the
 # checksum covers.
-if grep -v '^[[:space:]]*#' "$PB" | grep -qF 'startdir'; then
+if grep -v '^[[:space:]]*#' "$PB" | match_all -qF 'startdir'; then
 	no "PKGBUILD does not reach outside its sources" "\$startdir is used"
 else
 	ok "PKGBUILD does not reach outside its sources"
@@ -1497,7 +1501,7 @@ elif [ -r "$KDIR/.config" ]; then
 		touch "$NOFAM/Module.symvers"
 		if NOFAM_OUT=$(make -C "$SRC" KDIR="$NOFAM" check 2>&1); then
 			no "check refuses a kernel .config that declares neither compiler family" "it accepted one"
-		elif printf '%s\n' "$NOFAM_OUT" | grep -q 'declares neither CONFIG_CC_IS_CLANG nor CONFIG_CC_IS_GCC'; then
+		elif printf '%s\n' "$NOFAM_OUT" | match_all -q 'declares neither CONFIG_CC_IS_CLANG nor CONFIG_CC_IS_GCC'; then
 			ok "check refuses a kernel .config that declares neither compiler family"
 		else
 			no "check refuses a kernel .config that declares neither compiler family" \
@@ -1548,7 +1552,7 @@ else
 	while read -r dest; do
 		[ -n "$dest" ] || continue
 		case "$dest" in /usr/src/*) continue ;; esac
-		if ! printf '%s' "$README_ROLLBACK" | grep -qF -- "${dest##*/}"; then
+		if ! printf '%s' "$README_ROLLBACK" | match_all -qF -- "${dest##*/}"; then
 			ROLLBACK_MISSING="$ROLLBACK_MISSING $dest"
 		fi
 	done <<<"$INSTALL_DESTS"
@@ -1602,7 +1606,7 @@ if [ -n "$P" ]; then
 	else
 		blocked "namcap: no errors" "namcap not installed"
 	fi
-	if tar -taf "$P" | grep -qE '\.(o|ko|mod|cmd)$|\.git'; then
+	if tar -taf "$P" | match_all -qE '\.(o|ko|mod|cmd)$|\.git'; then
 		no "package carries no build artifacts or VCS files" "$(tar -taf "$P" | grep -E '\.(o|ko|mod|cmd)$|\.git' | head -3)"
 	else
 		ok "package carries no build artifacts or VCS files"
@@ -1944,7 +1948,7 @@ if [ -x "$TRIAGE" ]; then
 	else
 		ok "free_audio is not called in a subshell"
 	fi
-	if awk '/^restore_audio\(\)/,/^}/' "$TRIAGE" | grep -q 'PW_MASKED. = yes'; then
+	if awk '/^restore_audio\(\)/,/^}/' "$TRIAGE" | match_all -q 'PW_MASKED. = yes'; then
 		no "restore_audio unmasks unconditionally" \
 		   "a wrong flag must not be able to leave the system without audio"
 	else
@@ -2182,7 +2186,7 @@ echo "== 7b. Transport audit and the central runner =="
 # read; a1534_i2c_read() did not, so the kernel path and the userspace probes
 # were running different protocols and their results were not comparable.
 if awk '/^static unsigned int a1534_i2c_read/,/^}/' "$SRC/a1534_i2c.h" \
-	| grep -q 'A1534_I2C_CTRL_STOP'; then
+	| match_all -q 'A1534_I2C_CTRL_STOP'; then
 	ok "a1534_i2c_read() closes the transaction with STOP"
 else
 	no "a1534_i2c_read() closes the transaction with STOP" \
@@ -2191,7 +2195,7 @@ fi
 
 # ... and the STOP must be followed by the status read, like every other step.
 if awk '/^static unsigned int a1534_i2c_read/,/^}/' "$SRC/a1534_i2c.h" \
-	| grep -A2 'A1534_I2C_CTRL_STOP' | grep -q 'a1534_i2c_sync'; then
+	| grep -A2 'A1534_I2C_CTRL_STOP' | match_all -q 'a1534_i2c_sync'; then
 	ok "the read's STOP is followed by a status read"
 else
 	no "the read's STOP is followed by a status read" "Apple reads 0x17 after the STOP too"
@@ -2231,7 +2235,7 @@ t "macbook91-amp-transport parses" python3 -c \
 # command substitution, so the flag it set died in the subshell and the
 # restore declined. Nothing that sets caller state may be called that way.
 if grep -nE '\$\((save_unit_states|restore_units|read_identity|check_identity)' "$RUNNER" \
-	| grep -v '^[0-9]*:[[:space:]]*#' | grep -q .; then
+	| grep -v '^[0-9]*:[[:space:]]*#' | match_all -q .; then
 	no "no state-setting function runs in a subshell" \
 	   "$(grep -nE '\$\((save_unit_states|restore_units|read_identity|check_identity)' "$RUNNER")"
 else
@@ -2240,9 +2244,9 @@ fi
 
 # The restore must not be guarded by a flag that can be wrong. It walks the
 # units it recorded; a unit that was already masked stays masked.
-if awk '/^restore_units\(\)/,/^}/' "$RUNNER" | grep -q 'UNIT_WAS_MASKED\[\$u\]:-no.* = yes .* continue'; then
+if awk '/^restore_units\(\)/,/^}/' "$RUNNER" | match_all -q 'UNIT_WAS_MASKED\[\$u\]:-no.* = yes .* continue'; then
 	ok "restore leaves an already-masked unit masked"
-elif awk '/^restore_units\(\)/,/^}/' "$RUNNER" | grep -q 'UNIT_WAS_MASKED'; then
+elif awk '/^restore_units\(\)/,/^}/' "$RUNNER" | match_all -q 'UNIT_WAS_MASKED'; then
 	ok "restore leaves an already-masked unit masked"
 else
 	no "restore leaves an already-masked unit masked" "restore_units ignores the saved prior state"
@@ -2254,7 +2258,7 @@ else
 	no "restore runs on interrupt as well as on normal exit" "the trap must cover INT and TERM"
 fi
 
-if awk '/^restore_units\(\)/,/^}/' "$RUNNER" | grep -q 'still masked'; then
+if awk '/^restore_units\(\)/,/^}/' "$RUNNER" | match_all -q 'still masked'; then
 	ok "restore verifies itself and prints manual recovery when it fails"
 else
 	no "restore verifies itself and prints manual recovery when it fails" \
@@ -2280,7 +2284,7 @@ else
 fi
 
 # The card is located by codec name, never by a hardcoded number.
-if awk '/^read_identity\(\)/,/^}/' "$RUNNER" | grep -q 'CS4208'; then
+if awk '/^read_identity\(\)/,/^}/' "$RUNNER" | match_all -q 'CS4208'; then
 	ok "the card is located by its codec, not by a hardcoded number"
 else
 	no "the card is located by its codec, not by a hardcoded number" \
@@ -2290,7 +2294,7 @@ fi
 # The probe must never write an amplifier register. An I2C read sends only the
 # register NUMBER; a write sends a second data byte. There must be no second
 # cset(C_DATA, ...) inside the read transaction.
-if awk '/^def i2c_read/,/^def sweep/' "$TRANSPORT" | grep -c 'cset(C_DATA' | grep -qx 1; then
+if awk '/^def i2c_read/,/^def sweep/' "$TRANSPORT" | grep -c 'cset(C_DATA' | match_all -qx 1; then
 	ok "the transport probe writes no amplifier register"
 else
 	no "the transport probe writes no amplifier register" \
@@ -2353,7 +2357,7 @@ if ! grep -q 'WITHDRAWN' "$ROOT/docs/CLAIMS-AUDIT.md"; then
 	no "the 'not fixable' conclusion stays withdrawn" "CLAIMS-AUDIT.md no longer withdraws it"
 elif ! grep -q 'not fixable' "$ROOT/docs/PROJECT_STATE.md"; then
 	ok "the 'not fixable' conclusion stays withdrawn"
-elif grep -B3 -A3 'not fixable' "$ROOT/docs/PROJECT_STATE.md" | grep -qi 'withdraw'; then
+elif grep -B3 -A3 'not fixable' "$ROOT/docs/PROJECT_STATE.md" | match_all -qi 'withdraw'; then
 	ok "the 'not fixable' conclusion stays withdrawn"
 else
 	no "the 'not fixable' conclusion stays withdrawn" \
@@ -2466,7 +2470,7 @@ fi
 # Evidence before verdict: a run that blocks at the identity gate must still
 # have recorded the state it found.
 if awk '/# --- capture the state BEFORE/,/# --- identity ---/' "$TOOLS/macbook91-amp-transport" \
-	| grep -q "r\['as_found'\] = entry"; then
+	| match_all -q "r\['as_found'\] = entry"; then
 	ok "the probe records what it found before it decides anything"
 else
 	no "the probe records what it found before it decides anything" \
@@ -2619,7 +2623,7 @@ fi
 # written, and every other bit must be preserved.
 if grep -q "0x00  bit 3 only, every other bit preserved" "$TOOLS/macbook91-amp-transport" &&
    ! awk '/def main/,0' "$TOOLS/macbook91-amp-transport" \
-       | grep -qE 'cset\(C_ENABLE, *0x[0-9a-fA-F]+\)'; then
+       | match_all -qE 'cset\(C_ENABLE, *0x[0-9a-fA-F]+\)'; then
 	ok "the probe never writes a literal value into coefficient 0x00"
 else
 	no "the probe never writes a literal value into coefficient 0x00" \
@@ -2628,7 +2632,7 @@ fi
 
 # The control register may only ever see the values Apple's own driver writes.
 if awk '/T1b: classify/,/T2: does the bridge/' "$TOOLS/macbook91-amp-transport" \
-	| grep -q '(C_CTRL, (CTRL_START, CTRL_STOP))'; then
+	| match_all -q '(C_CTRL, (CTRL_START, CTRL_STOP))'; then
 	ok "the control register is only written with Apple's own values"
 else
 	no "the control register is only written with Apple's own values" \
@@ -2637,7 +2641,7 @@ fi
 
 # The status register is never written at all.
 if awk '/T1b: classify/,/T2: does the bridge/' "$TOOLS/macbook91-amp-transport" \
-	| grep -q 'never written'; then
+	| match_all -q 'never written'; then
 	ok "the status register is read, never written"
 else
 	no "the status register is read, never written" ""
@@ -2687,7 +2691,7 @@ fi
 # It must be set BEFORE the stream is set up, not after.
 if awk '/^static void a1534_route_stream/,/^}/' "$SRC/a1534_pcm.h" \
 	| grep -n 'a1534_set_chan_count\|snd_hda_codec_setup_stream' \
-	| tr '\n' ' ' | grep -q 'a1534_set_chan_count.*snd_hda_codec_setup_stream'; then
+	| tr '\n' ' ' | match_all -q 'a1534_set_chan_count.*snd_hda_codec_setup_stream'; then
 	ok "the channel count is programmed before the stream is set up"
 else
 	no "the channel count is programmed before the stream is set up" \
@@ -2750,21 +2754,21 @@ fi
 # /proc/acpi/wakeup is a toggle. Writing a name flips it, so the prior state
 # of every name has to be read first and only differing ones written.
 if grep -q 'is a TOGGLE' "$TOOLS/macbook91-runner" &&
-   awk '/^acpi_wake_disarm\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'ACPI_WAKE_PRIOR\[\$n\]=\$cur'; then
+   awk '/^acpi_wake_disarm\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'ACPI_WAKE_PRIOR\[\$n\]=\$cur'; then
 	ok "ACPI wake sources have their prior state recorded before being toggled"
 else
 	no "ACPI wake sources have their prior state recorded before being toggled" \
 	   "writing the name flips it; without the prior state a restore is a guess"
 fi
 
-if awk '/^acpi_wake_disarm\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'if \[ "\$cur" = enabled \]'; then
+if awk '/^acpi_wake_disarm\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'if \[ "\$cur" = enabled \]'; then
 	ok "a wake source that is already disabled is not toggled on"
 else
 	no "a wake source that is already disabled is not toggled on" \
 	   "an unconditional write would ENABLE it"
 fi
 
-if awk '/^acpi_wake_restore\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'NOT back to how they were found'; then
+if awk '/^acpi_wake_restore\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'NOT back to how they were found'; then
 	ok "the wake restore verifies itself and prints manual recovery"
 else
 	no "the wake restore verifies itself and prints manual recovery" ""
@@ -2777,7 +2781,7 @@ else
 fi
 
 # ... and from the normal exit, which clears the trap first.
-if awk '/^trap - EXIT INT TERM$/{f=1} f' "$TOOLS/macbook91-runner" | grep -q '^acpi_wake_restore || true$'; then
+if awk '/^trap - EXIT INT TERM$/{f=1} f' "$TOOLS/macbook91-runner" | match_all -q '^acpi_wake_restore || true$'; then
 	ok "wake sources are restored on the normal exit too"
 else
 	no "wake sources are restored on the normal exit too" \
@@ -2803,14 +2807,14 @@ fi
 # disk, whether the run finishes or is interrupted (V-01). The cleanup must
 # be reachable from on_exit, which the top-level EXIT/INT/TERM trap already
 # covers.
-if awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'rm -f "\$JACKSTREAM_CAPFILE"'; then
+if awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'rm -f "\$JACKSTREAM_CAPFILE"'; then
 	ok "jackstream removes its capture file on cleanup"
 else
 	no "jackstream removes its capture file on cleanup" \
 	   "an unbounded microphone recording must not survive a run"
 fi
 
-if awk '/^on_exit\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'stop_jackstream'; then
+if awk '/^on_exit\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'stop_jackstream'; then
 	ok "jackstream cleanup is reachable from the EXIT/INT/TERM trap"
 else
 	no "jackstream cleanup is reachable from the EXIT/INT/TERM trap" \
@@ -2832,8 +2836,8 @@ else
 	   "expected a single long-lived generator connected through a FIFO"
 fi
 
-if awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'JACKSTREAM_TONE_PID' &&
-   awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | grep -q 'JACKSTREAM_PLAY_PID'; then
+if awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'JACKSTREAM_TONE_PID' &&
+   awk '/^stop_jackstream\(\)/,/^}/' "$TOOLS/macbook91-runner" | match_all -q 'JACKSTREAM_PLAY_PID'; then
 	ok "jackstream stops both the tone generator and playback, not just one side of the pipeline"
 else
 	no "jackstream stops both the tone generator and playback, not just one side of the pipeline" ""
@@ -3188,7 +3192,7 @@ fi
 
 # The 2026-11-02 audit of the text interfaces (house HIG, text part).
 # GEF-5: the release pruning is a deletion, and the help says so.
-if "$PKG/promote-release.sh" --help | grep -q 'deleted (rm -rf)'; then
+if "$PKG/promote-release.sh" --help | match_all -q 'deleted (rm -rf)'; then
 	ok "promote-release.sh --help says that older release directories are deleted"
 else
 	no "promote-release.sh --help says that older release directories are deleted" \
@@ -3326,7 +3330,7 @@ else
 fi
 
 # The private evidence directory must never become tracked.
-if git -C "$ROOT" ls-files | grep -q '^\.conte[x]t/'; then
+if git -C "$ROOT" ls-files | match_all -q '^\.conte[x]t/'; then
 	no "the local evidence directory is not tracked" "private evidence must stay out of Git"
 else
 	ok "the local evidence directory is not tracked"

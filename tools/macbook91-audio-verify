@@ -1031,7 +1031,7 @@ have wpctl && wpctl status        > "$OUT/30-wpctl.txt" 2>&1
 have pactl && pactl list cards 2>&1 \
 	| awk -v c="alsa.card = \"$CARD\"" -v RS= -v ORS='\n\n' 'index($0, c)' > "$OUT/31-cards.txt"
 cp "$WP_DROPIN" "$OUT/32-wireplumber-dropin.conf" 2>/dev/null
-cp -r "/usr/share/$PKG/acp" "$OUT/33-acp" 2>/dev/null
+cp -R "/usr/share/$PKG/acp" "$OUT/33-acp" 2>/dev/null
 cat /sys/power/mem_sleep          > "$OUT/40-suspend.txt" 2>/dev/null
 # Audio-relevant kernel lines only; never a full journal.
 journalctl -b -k --no-pager 2>/dev/null \
