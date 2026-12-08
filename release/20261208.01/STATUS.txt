@@ -1,0 +1,38 @@
+macbook91-cs4208-dkms 20261208.01-1 - RELEASE (tag v20261208.01; messages of macbook91-audio-verify in German, German documentation; the module is unchanged; hardware NOT RUN)
+
+What changed: the full list is in docs/CHANGELOG.md.
+- tools/macbook91-audio-verify: the messages are translatable (gettext, German catalog po/de.po);
+  commands, options, PASS, WARN, FAIL and the last line stay English. The package gets gettext as
+  build dependency (msgfmt) and as optional dependency.
+- packaging/mkdist.py: its messages are translatable too (po/mkdist/de.po).
+- README.de.md and docs/de/: German documentation.
+- The module code is that of 20261026.01; the fetcher, the hook and the install text are those of
+  20261119.01.
+
+Hardware: NOT RUN for 20261208.01. Open, not verified: install of this package (pacman -U),
+macbook91-audio-verify on the LTS kernel and on 7.3 with the listening checks answered (also with
+LANGUAGE=de_DE.UTF-8), the pacman hook output on the next transaction, and the hardware items still
+open for earlier releases (docs/test-status.json). A build, a cache or a test run is not a hardware
+PASS. The release was made with the hardware gate not run because the module code does not change.
+Also NOT RUN: a CI build of this release on a GitHub Actions runner before the tag.
+
+Gates on the committed tree, run on 2026-12-08 on a development host (VERIFIED, each ran):
+- tests/run-tests.sh with the package built from this tree: 343 passed, 0 failed, 9 blocked (the
+  hardware checks it cannot run stay BLOCKED).
+- make dist gives the tarball the PKGBUILD pins (sha256
+  fdee0177b0b7090a19a6df9b43df0f7802d9fba89065fccb3158df0f7e69a01a); make arch-pkg built the package
+  from it. makepkg --printsrcinfo equals .SRCINFO.
+- namcap on the package: 0 errors, the five warnings explained in docs/NAMCAP.md; namcap on the
+  PKGBUILD: no output.
+- The promotion gate (the maintainer's private test scripts and the export guard): 23 passed,
+  0 failed, 0 blocked; the export guard found 0 hits.
+
+Release assets: the files listed in SHA256SUMS and SHA256SUMS itself, which
+are the text files of this directory and the source tarball. No built package
+is part of this release.
+
+Maintainer's local build of the package, for reference only. It is not
+published. The package records the build date and the build environment, so a
+package you build yourself will not have this checksum; the reproducible
+artifact is the source tarball in SHA256SUMS.
+79c540814fd1e11c1ce9071c88f9a720a1297d6d11044f615451882183073b34  macbook91-cs4208-dkms-20261208.01-1-x86_64.pkg.tar.zst

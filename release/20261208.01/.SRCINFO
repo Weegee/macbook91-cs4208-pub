@@ -1,6 +1,6 @@
 pkgbase = macbook91-cs4208-dkms
 	pkgdesc = CS4208 codec driver restoring internal speakers on Apple MacBook9,1 (A1534)
-	pkgver = 20261115.01
+	pkgver = 20261208.01
 	pkgrel = 1
 	url = https://github.com/Weegee/macbook91-cs4208-pub
 	install = macbook91-cs4208.install
@@ -10,14 +10,16 @@ pkgbase = macbook91-cs4208-dkms
 	license = GPL-3.0-or-later
 	license = LGPL-2.1-or-later
 	makedepends = make
+	makedepends = gettext
 	optdepends = linux-cachyos-headers: build the module for the current CachyOS kernel as well
 	optdepends = alsa-utils: required by macbook91-audio-verify for playback and capture checks
 	optdepends = sox: lets macbook91-audio-verify measure microphone level automatically
-	provides = macbook91-cs4208=20261115.01
+	optdepends = gettext: lets macbook91-audio-verify print its messages in German
+	provides = macbook91-cs4208=20261208.01
 	conflicts = macbook91-cs4208
 	replaces = macbook91-cs4208
-	source = macbook91-cs4208-dkms-20261115.01.tar
-	sha256sums = cece271a356fbae03e8993dc4ee912b382a83423a200d5fb6a9069cd8a0afefb
+	source = macbook91-cs4208-dkms-20261208.01.tar
+	sha256sums = fdee0177b0b7090a19a6df9b43df0f7802d9fba89065fccb3158df0f7e69a01a
 
 pkgname = macbook91-cs4208-dkms
 	depends = dkms
