@@ -1,6 +1,6 @@
 # Project state
 
-Version 20261119.01 - updated 2026-11-23 (release state and hardware result of 20261119.01), adding the release 20261119.01 (fifth paragraph) to the state of 20261115.01, 20261109.01, 20261102.01, 20261026.02 and 20261026.01 below.
+Version 20261208.01 - updated 2026-12-08 (release 20261208.01: German messages of the verifier, German documentation, no module change; hardware NOT RUN), adding the release 20261119.01 (fifth paragraph) to the state of 20261115.01, 20261109.01, 20261102.01, 20261026.02 and 20261026.01 below.
 
 **20261026.01 is promoted and released (`release/20261026.01/`, tag `v20261026.01` on the promote commit, 2026-10-26), built and gated in software; the hardware gate was not run.** Kernel series 7.3 (tag v7.3, for
 7.3.0-4-cachyos) is supported next to 6.18 (LTS) and 7.2. On a match the patched probe sets the A1534 fixup to
@@ -178,7 +178,10 @@ Read only; no verifier run, no sound.
 
 ## Deliverable
 
-**Current promoted package:** `macbook91-cs4208-dkms 20261119.01-1` (`release/20261119.01/`)
+**Current promoted package:** `macbook91-cs4208-dkms 20261208.01-1` (`release/20261208.01/`)
+- **PROMOTED** (tag `v20261208.01` on the promote commit): messages of `macbook91-audio-verify` translatable with a German catalog, German documentation, `gettext` as build dependency, no module change; hardware NOT RUN. See `release/20261208.01/STATUS.txt`.
+
+Previous promoted package: `macbook91-cs4208-dkms 20261119.01-1` (`release/20261119.01/`)
 - **PROMOTED** (tag `v20261119.01` on the promote commit): shorter README, user and developer pages under `docs/`, short runner help,
 no module change; hardware NOT RUN. See `release/20261119.01/STATUS.txt`.
 
