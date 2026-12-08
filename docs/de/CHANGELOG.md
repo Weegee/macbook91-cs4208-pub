@@ -4,9 +4,22 @@
 
 Versionen haben die Form JJJJMMTT.NN (Releasedatum, NN zählt die Releases eines
 Tages); der letzte Abschnitt fasst die frühere Zählung zusammen. Nur
-`release/20261115.01/` und `release/20261119.01/` sind Teil dieses Repositorys;
+`release/20261119.01/` und `release/20261208.01/` sind Teil dieses Repositorys;
 ältere Release-Ordner, die unten genannt werden, wurden entfernt, die Verweise
 sind Geschichte.
+
+## 20261208.01 (2026-12-08): Meldungen der Prüfung auf Deutsch, deutsche Dokumentation
+
+**Keine Änderung am Treiberverhalten.** Modul, Hook, Installationstext und
+Fetcher sind gleich wie in 20261119.01. NICHT auf Hardware gelaufen
+(`docs/test-status.json`, `hw.runtime_20261208_01`).
+
+- `macbook91-audio-verify` spricht Deutsch, wenn `LANGUAGE`, `LC_ALL`,
+  `LC_MESSAGES` oder `LANG` es verlangen; die neue optionale Abhängigkeit
+  `gettext` liefert das. Befehle, Optionen, `PASS`, `WARN`, `FAIL` und die
+  letzte Zeile bleiben englisch; `LC_ALL=C` liefert die englischen Texte.
+- Deutsche Dokumentation: `README.de.md` und `docs/de/`.
+- Das Paket braucht `gettext` zum Bauen (es übersetzt den Meldungskatalog).
 
 ## 20261119.01 (2026-11-19): kürzeres README, Seiten für Nutzer und Entwickler unter docs/, kurze Hilfe des Runners
 

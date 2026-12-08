@@ -66,7 +66,7 @@ DKMS-Build mit clang.
 Die Suite in `tests/` hat 343 hermetische Tests; sie brauchen weder root noch
 Hardware noch Ton und sagen deshalb nichts über die Lautsprecher selbst.
 
-Nicht bestätigt: Release 20261119.01 ist nicht auf Hardware gelaufen, und kein
+Nicht bestätigt: Release 20261208.01 ist nicht auf Hardware gelaufen, und kein
 Kernel der Serie 7.3 hat dieses Modul geladen. Ein echtes Telefonat mit Headset
 ist nicht gelaufen. HDMI ist nicht Teil des Umfangs. Je Release und Kernel:
 `docs/de/WHAT-IS-PROVEN.md`.

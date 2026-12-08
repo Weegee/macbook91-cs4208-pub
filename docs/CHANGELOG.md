@@ -4,9 +4,22 @@
 
 Versions have the form YYYYMMDD.NN (release date, NN counts releases that
 day); the last section summarises the earlier numbering. Only
-`release/20261115.01/` and `release/20261119.01/` are part of this repository;
+`release/20261119.01/` and `release/20261208.01/` are part of this repository;
 older release directories cited below were removed from it and the citations
 are history.
+
+## 20261208.01 (2026-12-08): messages of the verifier in German, German documentation
+
+**No driver behaviour change.** The module, the hook, the install text and the
+fetcher are unchanged from 20261119.01. NOT RUN on hardware
+(`docs/test-status.json`, `hw.runtime_20261208_01`).
+
+- `macbook91-audio-verify` speaks German when `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`
+  or `LANG` ask for it; the new optional dependency `gettext` provides that.
+  Commands, options, `PASS`, `WARN`, `FAIL` and the last line stay English;
+  `LC_ALL=C` gives the English texts.
+- German documentation: `README.de.md` and `docs/de/`.
+- The package needs `gettext` to build (it compiles the message catalog).
 
 ## 20261119.01 (2026-11-19): shorter README, user and developer pages under docs/, short runner help
 

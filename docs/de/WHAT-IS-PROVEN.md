@@ -24,7 +24,7 @@ echtes Telefonat mit eingestecktem Headset ist nicht gelaufen. Bei 20261015.01 o
 früher: Beende das Telefonat oder stoppe einige Sekunden lang jede Wiedergabe und
 Aufnahme, dann funktioniert die nächste Aufnahme wieder.
 
-**Nicht bestätigt:** 20261119.01 (Modulcode von 20261026.01) ist nicht auf
+**Nicht bestätigt:** 20261208.01 (Modulcode von 20261026.01) ist nicht auf
 Hardware gelaufen, und kein Kernel der Serie 7.3 hat dieses Modul geladen: Es
 baut für 7.3.0-4-cachyos ohne Compilerhinweis, mehr nicht. Ein Kernel-Update
 innerhalb einer Serie ist vorgekommen, und DKMS hat das Modul dafür neu gebaut
